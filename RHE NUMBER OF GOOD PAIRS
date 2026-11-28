@@ -1,0 +1,21 @@
+class Solution {
+public:
+    int numIdenticalPairs(vector<int>& nums) {
+        // Hash map to store the frequency of each number seen so far
+        unordered_map<int, int> freq;
+        int goodPairs = 0;
+
+        // Traverse the array once from left to right
+        for (int num : nums) {
+            // Each previous occurrence of 'num' has a smaller index (i < j),
+            // so it forms a valid good pair with the current element
+            goodPairs += freq[num];
+
+            // Increment the count of the current number for future matches
+            freq[num]++;
+        }
+
+        // Return the total number of good pairs
+        return goodPairs;
+    }
+};
