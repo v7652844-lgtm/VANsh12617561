@@ -1,0 +1,21 @@
+class Solution {
+public:
+    int maximumWealth(vector<vector<int>>& accounts) {
+        int maxWealth = 0;
+
+        // Go through each customer
+        for (int i = 0; i < accounts.size(); i++) {
+            int wealth = 0;
+
+            // Add all bank account amounts of this customer
+            for (int j = 0; j < accounts[i].size(); j++) {
+                wealth += accounts[i][j];
+            }
+
+            // Keep the maximum wealth found so far
+            maxWealth = max(maxWealth, wealth);
+        }
+
+        return maxWealth;
+    }
+};
