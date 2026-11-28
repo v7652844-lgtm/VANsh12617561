@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        // Track the lowest price seen so far (best day to buy)
+        int minPrice = INT_MAX;
+        // Track the maximum profit achievable so far
+        int maxProfit = 0;
+
+        // Iterate through each day's price from left to right
+        for (int price : prices) {
+            // If we find a lower price, update minPrice to buy on this day instead
+            if (price < minPrice) {
+                minPrice = price;
+            } 
+            // Otherwise, calculate profit if we sell today and update maxProfit
+            else if (price - minPrice > maxProfit) {
+                maxProfit = price - minPrice;
+            }
+        }
+
+        // Returns 0 if prices only decrease and no profit is possible
+        return maxProfit;
+    }
+};
