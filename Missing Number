@@ -1,0 +1,19 @@
+
+ 
+ class Solution {
+public:
+    int missingNumber(vector<int>& nums) {
+        int n = nums.size();
+
+        // Start with n because the loop indices only run from 0 to n - 1
+        int missing = n;
+
+        // XOR each index i and element nums[i] into missing
+        for (int i = 0; i < n; i++) {
+            missing ^= i ^ nums[i];
+        }
+
+        // All paired numbers cancel out, leaving the missing number
+        return missing;
+    }
+};
