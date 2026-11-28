@@ -1,0 +1,21 @@
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+        // Hash set to store unique elements seen so far
+        unordered_set<int> seen;
+
+        // Traverse each number in the array
+        for (int num : nums) {
+            // If the number is already in the set, we found a duplicate
+            if (seen.count(num)) {
+                return true;
+            }
+
+            // Otherwise, insert the number into the set
+            seen.insert(num);
+        }
+
+        // All elements are distinct
+        return false;
+    }
+};
