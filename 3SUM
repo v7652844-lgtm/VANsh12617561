@@ -1,0 +1,38 @@
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        int n = nums.size();
+        // Set automatically prevents duplicate triplets
+        set<vector<int>> uniqueTriplets;
+
+        // Sort the array so every found triplet is naturally in non-decreasing order
+        sort(nums.begin(), nums.end());
+
+        // Fix the first element nums[i]
+        for (int i = 0; i < n - 2; i++) {
+            // Skip duplicate starting elements
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
+
+            // Hash set to track elements seen between index i and index j
+            unordered_set<int> seen;
+
+            for (int j = i + 1; j < n; j++) {
+                // We need nums[i] + nums[j] + complement == 0
+                int complement = -(nums[i] + nums[j]);
+
+                // If the required third number was already seen in this inner loop
+                if (seen.count(complement)) {
+                    uniqueTriplets.insert({nums[i], complement, nums[j]});
+                }
+
+                // Record nums[j] for subsequent elements in this iteration
+                seen.insert(nums[j]);
+            }
+        }
+
+        // Convert the set of unique triplets into a vector
+        return vector<vector<int>>(uniqueTriplets.begin(), uniqueTriplets.end());
+    }
+};
