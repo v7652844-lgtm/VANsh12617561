@@ -1,0 +1,24 @@
+class Solution {
+public:
+    void reverseString(vector<char>& s) {
+
+        // Use two pointers:
+        // left starts from the beginning
+        // right starts from the end
+        int left = 0;
+        int right = s.size() - 1;
+
+        // Continue until both pointers meet
+        while (left < right) {
+
+            // Swap the characters
+            swap(s[left], s[right]);
+
+            // Move left pointer forward
+            left++;
+
+            // Move right pointer backward
+            right--;
+        }
+    }
+};
